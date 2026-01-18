@@ -13,6 +13,7 @@ struct ContentView: View {
     
     @ObservedObject var luiSettings = LUISettings.sharedInstance
     @ObservedObject var settings = Settings.shared
+    @State private var isChangeDeviceNameSettingsAlertPresented = false
     
     var body: some View {
         AppRootView(isPlus: $settings.gotPlus, phoneView: {
@@ -20,6 +21,13 @@ struct ContentView: View {
                 .environment(\.sheetActive, isShareExtension())
         }, settingsView: {
             CustomSection(header: settings.gotPlus ? "" : "General", footer: "TrustedDevicesFooterShort") {
+
+                LUIButton {
+                    isChangeDeviceNameSettingsAlertPresented = true
+                } label: {
+                    NavigationLinkLabel(imageName: "pencil", text: "DeviceName")
+                }
+
                 LUIButton {
                     FileManager.default.openDocumentFolder()
                 } label: {
@@ -35,6 +43,7 @@ struct ContentView: View {
         }, firstIntroductionView: {
             LocalNetworkPermissionView()
         })
+        .changeDeviceNameAlert(isPresented: $isChangeDeviceNameSettingsAlertPresented)
     }
 }
 
